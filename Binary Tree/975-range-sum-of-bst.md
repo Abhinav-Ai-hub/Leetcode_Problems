@@ -138,17 +138,13 @@ We use **Depth First Search (DFS)** through recursion while taking advantage of 
 
 ```java
 class Solution {
+    private int sum = 0;// As in this case the sum is not recursively made 0 so thats why we dont have to fear the sum+=bst(); so simple calling of the function also does the same task.
+
     public int rangeSumBST(TreeNode root, int low, int high) {
-        int sum=0;
-        if(root==null){
-            return 0;
-        }
-       if(root.val<=high && root.val>=low) {
-        sum=sum+root.val;
-       }     
-       sum+=rangeSumBST(root.left,low,high);
-       sum+=rangeSumBST(root.right,low,high);
-        
+        if (root == null) return 0;
+        if (root.val >= low && root.val <= high) sum += root.val;
+        rangeSumBST(root.left, low, high);
+        rangeSumBST(root.right, low, high);
         return sum;
     }
 }
